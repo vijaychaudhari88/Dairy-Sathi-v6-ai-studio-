@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "FarmerProfile": {
+      "title": "FarmerProfile",
+      "description": "Root farmer and dairy farm configuration synced under /farmers/{farmerId}.",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "ownerName": { "type": "string", "description": "Farmer full name." },
+        "farmName": { "type": "string", "description": "Dairy farm display name." },
+        "coopName": { "type": "string", "description": "Primary milk cooperative society." },
+        "district": { "type": "string", "description": "District name." },
+        "taluka": { "type": "string", "description": "Taluka name." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "gu", "hi"] },
+        "customGroupsJson": { "type": "array", "description": "Active group names (max 30)." },
+        "schemaVersion": { "type": "string" },
+        "mockData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["farmerId", "ownerName", "farmName", "preferredLanguage", "schemaVersion", "mockData", "createdAt", "updatedAt"]
+    },
+    "SyncedRecordEnvelope": {
+      "title": "SyncedRecordEnvelope",
+      "description": "Standardized multi-device sync record storing typed native fields and metadata for Dairy Sathi subcollections.",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "recordType": { "type": "string", "description": "Subcollection entity key." },
+        "entityStatus": { "type": "string", "description": "Domain status or lifecycle state." },
+        "animalId": { "type": "string", "description": "Linked animal Base62 ID if applicable." },
+        "userRecordedAtMs": { "type": "integer", "description": "Device epoch millis when recorded." },
+        "serverNormalizedAtMs": { "type": "integer", "description": "NTP-adjusted epoch millis for LWW." },
+        "deviceLastModified": { "type": "string", "description": "Device identifier." },
+        "deletedFlag": { "type": "boolean" },
+        "mockData": { "type": "boolean" },
+        "schemaVersion": { "type": "string" },
+        "fields": { "type": "object", "description": "Structured native domain map." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmerId", "recordType", "userRecordedAtMs", "serverNormalizedAtMs", "deviceLastModified", "deletedFlag", "mockData", "schemaVersion", "fields", "createdAt", "updatedAt"]
+    },
+    "PublicReferencePack": {
+      "title": "PublicReferencePack",
+      "description": "Read-only public veterinary and vaccine reference bundle.",
+      "type": "object",
+      "properties": {
+        "packVersion": { "type": "string" },
+        "title": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["packVersion", "title"]
+    }
+  },
+  "firestore": {
+    "/farmers/{farmerId}": { "schema": "FarmerProfile", "description": "Farmer profile root document." },
+    "/farmers/{farmerId}/animals/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Herd registry animals." },
+    "/farmers/{farmerId}/custom_groups/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Tiered herd groups." },
+    "/farmers/{farmerId}/heat_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Heat detection logs." },
+    "/farmers/{farmerId}/ai_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Artificial insemination records." },
+    "/farmers/{farmerId}/pregnancy_tests/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Pregnancy diagnosis checks." },
+    "/farmers/{farmerId}/calving_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Calving events." },
+    "/farmers/{farmerId}/transition_monitoring_logs/{docId}": { "schema": "SyncedRecordEnvelope", "description": "V11.10 close-up logs." },
+    "/farmers/{farmerId}/pregnancy_loss_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "PLM v3.4.0 loss & prolapse events." },
+    "/farmers/{farmerId}/vaccination_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Immunization records." },
+    "/farmers/{farmerId}/deworming_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Deworming doses." },
+    "/farmers/{farmerId}/dehorning_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Cow-only calf dehorning logs." },
+    "/farmers/{farmerId}/health_episodes/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Parent clinical health episodes." },
+    "/farmers/{farmerId}/treatment_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Treatment and anomaly records." },
+    "/farmers/{farmerId}/medicine_inventory/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Farm pharmacy stock." },
+    "/farmers/{farmerId}/production_records/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Bi-monthly and individual milk production." },
+    "/farmers/{farmerId}/milk_coop_ledger/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Cooperative PDF/OCR milk rows." },
+    "/farmers/{farmerId}/milk_import_batches/{docId}": { "schema": "SyncedRecordEnvelope", "description": "SHA-256 PDF import batch audit." },
+    "/farmers/{farmerId}/feed_stock/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Feed & mineral stock." },
+    "/farmers/{farmerId}/daily_feed_log/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Daily ration logs." },
+    "/farmers/{farmerId}/financial_categories/{docId}": { "schema": "SyncedRecordEnvelope", "description": "2-depth financial category tree." },
+    "/farmers/{farmerId}/financial_transactions/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Expense, Income & Debt transactions." },
+    "/farmers/{farmerId}/debts/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Udhar & loan records." },
+    "/farmers/{farmerId}/insurance_policies/{docId}": { "schema": "SyncedRecordEnvelope", "description": "INS v3.3.0 insurance policies." },
+    "/farmers/{farmerId}/insurance_claims/{docId}": { "schema": "SyncedRecordEnvelope", "description": "INS v3.3.0 insurance claims." },
+    "/farmers/{farmerId}/alerts/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Zero-write alert anchors." },
+    "/farmers/{farmerId}/dismissed_alerts_archive/{docId}": { "schema": "SyncedRecordEnvelope", "description": "1-year dismissed alert archive." },
+    "/farmers/{farmerId}/activities/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Unified 18-type farm activities." },
+    "/farmers/{farmerId}/trusted_devices/{docId}": { "schema": "SyncedRecordEnvelope", "description": "SUMD trusted devices (90-day TTL)." },
+    "/farmers/{farmerId}/user_preferences/{docId}": { "schema": "SyncedRecordEnvelope", "description": "User settings & preferences." },
+    "/farmers/{farmerId}/ai_health_audit_logs/{docId}": { "schema": "SyncedRecordEnvelope", "description": "Immutable 2-year AI clinical audit trail." },
+    "/public_reference/{docId}": { "schema": "PublicReferencePack", "description": "Read-only public veterinary reference packs." }
+  }
+}

@@ -1,0 +1,197 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(farmerId) {
+      return isSignedIn() && request.auth.uid == farmerId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestampsCreate(data) {
+      return data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidTimestampsUpdate(data) {
+      return data.createdAt == existing().createdAt &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidFarmerProfile(data, farmerId) {
+      return data.farmerId == farmerId &&
+             data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 120 &&
+             data.farmName is string && data.farmName.size() >= 1 && data.farmName.size() <= 120 &&
+             (!('coopName' in data) || (data.coopName is string && data.coopName.size() <= 120)) &&
+             (!('district' in data) || (data.district is string && data.district.size() <= 80)) &&
+             (!('taluka' in data) || (data.taluka is string && data.taluka.size() <= 80)) &&
+             data.preferredLanguage in ['en', 'gu', 'hi'] &&
+             (!('customGroups' in data) || (
+               data.customGroups is list &&
+               data.customGroups.size() <= 30 &&
+               (data.customGroups.size() == 0 || data.customGroups[0] is string)
+             )) &&
+             data.schemaVersion is string && data.schemaVersion.size() >= 1 && data.schemaVersion.size() <= 20 &&
+             data.mockData is bool && data.mockData == false;
+    }
+
+    function isAllowedCollectionName(collectionName) {
+      return collectionName in [
+        'animals',
+        'custom_groups',
+        'heat_records',
+        'ai_records',
+        'pregnancy_tests',
+        'calving_records',
+        'transition_monitoring_logs',
+        'pregnancy_loss_records',
+        'vaccination_records',
+        'deworming_records',
+        'dehorning_records',
+        'health_episodes',
+        'treatment_records',
+        'medicine_inventory',
+        'production_records',
+        'milk_coop_ledger',
+        'milk_import_batches',
+        'feed_stock',
+        'daily_feed_log',
+        'financial_categories',
+        'financial_transactions',
+        'debts',
+        'insurance_policies',
+        'insurance_claims',
+        'alerts',
+        'dismissed_alerts_archive',
+        'activities',
+        'trusted_devices',
+        'user_preferences',
+        'ai_health_audit_logs',
+        'archived_records'
+      ];
+    }
+
+    function isValidSyncedRecord(data, farmerId, expectedRecordType) {
+      return data.farmerId == farmerId &&
+             data.recordType is string && data.recordType == expectedRecordType &&
+             (!('entityStatus' in data) || (data.entityStatus is string && data.entityStatus.size() <= 40)) &&
+             (!('animalId' in data) || (data.animalId is string && data.animalId.size() <= 64)) &&
+             data.userRecordedAtMs is int && data.userRecordedAtMs > 0 &&
+             data.serverNormalizedAtMs is int && data.serverNormalizedAtMs > 0 &&
+             data.deviceLastModified is string && data.deviceLastModified.size() >= 1 && data.deviceLastModified.size() <= 80 &&
+             data.deletedFlag is bool &&
+             data.mockData is bool && data.mockData == false &&
+             data.schemaVersion is string && data.schemaVersion.size() >= 1 && data.schemaVersion.size() <= 20 &&
+             data.fields is map && data.fields.size() <= 64;
+    }
+
+    // Farmer root profile
+    match /farmers/{farmerId} {
+      allow get: if isValidId(farmerId) && isOwner(farmerId);
+      allow list: if isOwner(farmerId);
+
+      allow create: if isValidId(farmerId) &&
+                       isOwner(farmerId) &&
+                       incoming().keys().hasAll([
+                         'farmerId', 'ownerName', 'farmName', 'preferredLanguage',
+                         'schemaVersion', 'mockData', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'farmerId', 'ownerName', 'farmName', 'coopName', 'district',
+                         'taluka', 'preferredLanguage', 'customGroups', 'schemaVersion',
+                         'mockData', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTimestampsCreate(incoming()) &&
+                       isValidFarmerProfile(incoming(), farmerId);
+
+      allow update: if isValidId(farmerId) &&
+                       isOwner(farmerId) &&
+                       isValidTimestampsUpdate(incoming()) &&
+                       isValidFarmerProfile(incoming(), farmerId) &&
+                       incoming().farmerId == existing().farmerId &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'ownerName', 'farmName', 'coopName', 'district', 'taluka',
+                         'preferredLanguage', 'customGroups', 'schemaVersion', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(farmerId) && isOwner(farmerId);
+
+      // Farmer-owned synced domain subcollections
+      match /{subcollection}/{docId} {
+        allow get: if isAllowedCollectionName(subcollection) &&
+                      isValidId(farmerId) && isValidId(docId) &&
+                      isOwner(farmerId);
+
+        allow list: if isAllowedCollectionName(subcollection) &&
+                       isOwner(farmerId);
+
+        allow create: if isAllowedCollectionName(subcollection) &&
+                         isValidId(farmerId) && isValidId(docId) &&
+                         isOwner(farmerId) &&
+                         incoming().keys().hasAll([
+                           'farmerId', 'recordType', 'userRecordedAtMs', 'serverNormalizedAtMs',
+                           'deviceLastModified', 'deletedFlag', 'mockData', 'schemaVersion',
+                           'fields', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'farmerId', 'recordType', 'entityStatus', 'animalId',
+                           'userRecordedAtMs', 'serverNormalizedAtMs', 'deviceLastModified',
+                           'deletedFlag', 'mockData', 'schemaVersion', 'fields',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestampsCreate(incoming()) &&
+                         isValidSyncedRecord(incoming(), farmerId, subcollection);
+
+        allow update: if isAllowedCollectionName(subcollection) &&
+                         isValidId(farmerId) && isValidId(docId) &&
+                         isOwner(farmerId) &&
+                         subcollection != 'ai_health_audit_logs' &&
+                         subcollection != 'pregnancy_loss_records' &&
+                         isValidTimestampsUpdate(incoming()) &&
+                         isValidSyncedRecord(incoming(), farmerId, subcollection) &&
+                         incoming().farmerId == existing().farmerId &&
+                         incoming().recordType == existing().recordType &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'entityStatus', 'animalId', 'userRecordedAtMs', 'serverNormalizedAtMs',
+                           'deviceLastModified', 'deletedFlag', 'schemaVersion', 'fields', 'updatedAt'
+                         ]);
+
+        allow delete: if isAllowedCollectionName(subcollection) &&
+                         isValidId(farmerId) && isValidId(docId) &&
+                         isOwner(farmerId) &&
+                         subcollection != 'ai_health_audit_logs';
+      }
+    }
+
+    // Read-only public veterinary & protocol reference packs
+    match /public_reference/{docId} {
+      allow get: if isValidId(docId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

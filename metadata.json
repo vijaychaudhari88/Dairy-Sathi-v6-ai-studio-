@@ -1,0 +1,6 @@
+{
+  "name": "Dairy Sathi",
+  "description": "Offline-first dairy farm management companion for herd lifecycle, breeding, close-up transition, health & milk withdrawal safety, cooperative PDF/OCR milk accounting, finance, insurance, and alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

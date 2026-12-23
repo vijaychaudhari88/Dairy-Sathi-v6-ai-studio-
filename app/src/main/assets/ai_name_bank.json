@@ -1,0 +1,20 @@
+{
+  "cowFemale": [
+    "Ganga", "Radha", "Kamadhenu", "Nandini", "Kaveri", "Yamuna", "Saraswati", "Gauri", "Lakshmi", "Tulsi",
+    "Surabhi", "Kapila", "Shyama", "Meera", "Kesar", "Champa", "Mogra", "Motibai", "Sonali", "Rupali",
+    "Roshni", "Dharti", "Asha", "Prerna", "Suhani", "Pavitra", "Mangla", "Vasudha", "Bhoomi", "Revati"
+  ],
+  "buffaloFemale": [
+    "Kali", "Kajri", "Banni", "Moti", "Rupa", "Bhoori", "Soni", "Jumni", "Poonam", "Chanda",
+    "Bijli", "Badal", "Sharda", "Jamna", "Hira", "Panna", "Rani", "Chhoti", "Laadki", "Tara",
+    "Naina", "Bindiya", "Komal", "Payal", "Kasturi", "Meena", "Gomti", "Ragini", "Dholi", "Kajol"
+  ],
+  "maleAndBull": [
+    "Nandi", "Shambu", "Raja", "Veer", "Surya", "Bhim", "Arjun", "Keshav", "Balram", "Bhola",
+    "Teja", "Shera", "Moti", "Kundan", "Heera", "Shankar", "Vikram", "Rudra", "Badshah", "Rustom"
+  ],
+  "calf": [
+    "Munni", "Ladoo", "Chhotu", "Gopi", "Kanhaiya", "Bansuri", "Pari", "Tinku", "Guddu", "Mishri",
+    "Kaju", "Barfi", "Gulab", "Pista", "Badam", "Chikki", "Roshu", "Nannu", "Kuku", "Bittu"
+  ]
+}

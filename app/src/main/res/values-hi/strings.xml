@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dairy Sathi</string>
+    <string name="app_tagline">आपके डेयरी का साथी</string>
+    <string name="shortcut_record_milk">दूध लिखें</string>
+    <string name="shortcut_record_milk_long">दैनिक या पाक्षिक दूध दर्ज करें</string>
+    <string name="shortcut_add_transaction">हिसाब जोड़ें</string>
+    <string name="shortcut_add_transaction_long">खर्च, आय या उधार जोड़ें</string>
+    <string name="shortcut_log_heat">हीट लिखें</string>
+    <string name="shortcut_log_heat_long">पशु की हीट या गर्भाधान दर्ज करें</string>
+    <string name="shortcut_search_farm">खोजें</string>
+    <string name="shortcut_search_farm_long">पशु और उपचार खोजें</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_herd">पशुधन</string>
+    <string name="nav_milk">दूध</string>
+    <string name="nav_finance">हिसाब</string>
+    <string name="nav_ai">AI मदद</string>
+    <string name="action_sign_in_google">Google से जारी रखें</string>
+    <string name="action_use_offline">इस फ़ोन पर ऑफ़लाइन चलाएं</string>
+    <string name="status_saved_offline">फ़ोन में सुरक्षित</string>
+    <string name="status_synced">सिंक हुआ ✓</string>
+    <string name="status_conflict">टकराव ⚠️</string>
+    <string name="medical_disclaimer_banner">केवल मार्गदर्शन हेतु। निदान और उपचार के लिए हमेशा पशु चिकित्सक से परामर्श लें।</string>
+</resources>

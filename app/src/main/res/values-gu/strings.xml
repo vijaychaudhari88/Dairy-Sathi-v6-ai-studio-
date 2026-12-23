@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dairy Sathi</string>
+    <string name="app_tagline">તમારા ડેરીનો સાથી</string>
+    <string name="shortcut_record_milk">દૂધ નોંધો</string>
+    <string name="shortcut_record_milk_long">દૈનિક અથવા પખવાડિયાનું દૂધ નોંધો</string>
+    <string name="shortcut_add_transaction">હિસાબ ઉમેરો</string>
+    <string name="shortcut_add_transaction_long">ખર્ચ, આવક કે ઉધાર ઉમેરો</string>
+    <string name="shortcut_log_heat">વેતર નોંધો</string>
+    <string name="shortcut_log_heat_long">ગાય/ભેંસનું વેતર નોંધો</string>
+    <string name="shortcut_search_farm">શોધો</string>
+    <string name="shortcut_search_farm_long">પશુ અને ઉપચાર શોધો</string>
+
+    <string name="nav_home">હોમ</string>
+    <string name="nav_herd">પશુધન</string>
+    <string name="nav_milk">દૂધ</string>
+    <string name="nav_finance">નાણાં</string>
+    <string name="nav_ai">AI મદદ</string>
+    <string name="action_sign_in_google">Google થી ચાલુ રાખો</string>
+    <string name="action_use_offline">આ ફોનમાં ઑફલાઇન વાપરો</string>
+    <string name="status_saved_offline">ફોનમાં સુરક્ષિત</string>
+    <string name="status_synced">સિંક થયું ✓</string>
+    <string name="status_conflict">તફાવત ⚠️</string>
+    <string name="medical_disclaimer_banner">ફક્ત માર્ગદર્શન માટે. નિદાન અને સારવાર માટે હંમેશા પશુ ડૉક્ટરની સલાહ લો.</string>
+</resources>

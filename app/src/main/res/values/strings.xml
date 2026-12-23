@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dairy Sathi</string>
+    <string name="app_tagline">Your Dairy Companion</string>
+    <string name="shortcut_record_milk">Record Milk</string>
+    <string name="shortcut_record_milk_long">Record Daily or Bi-Monthly Milk</string>
+    <string name="shortcut_add_transaction">Add Entry</string>
+    <string name="shortcut_add_transaction_long">Add Expense, Income or Udhar</string>
+    <string name="shortcut_log_heat">Log Heat</string>
+    <string name="shortcut_log_heat_long">Log Cattle Heat or Breeding</string>
+    <string name="shortcut_search_farm">Search</string>
+    <string name="shortcut_search_farm_long">Search Herd &amp; Remedies</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_herd">Herd</string>
+    <string name="nav_milk">Milk</string>
+    <string name="nav_finance">Finance</string>
+    <string name="nav_ai">AI Help</string>
+    <string name="action_sign_in_google">Continue with Google</string>
+    <string name="action_use_offline">Use Offline on This Device</string>
+    <string name="status_saved_offline">Saved Safely Offline</string>
+    <string name="status_synced">Synced ✓</string>
+    <string name="status_conflict">Conflict ⚠️</string>
+    <string name="medical_disclaimer_banner">Educational dairy guidance only. Always consult a licensed veterinarian for diagnosis and treatment.</string>
+</resources>
